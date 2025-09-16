@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Quiz App</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .quiz-box { border: 1px solid #ccc; padding: 20px; border-radius: 10px; width: 400px; }
+    .options { margin: 10px 0; }
+    button { margin-top: 10px; padding: 8px 15px; }
+    .feedback { font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>Online Quiz App</h2>
+  <div class="quiz-box">
+    <div id="question"></div>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <h3 id="result"></h3>
+
+  <script>
+    // ✅ Quiz Questions (Objects + Array)
+    const quizQuestions = [
+      {
+        id: 1,
+        question: "Which language runs in a web browser?",
+        options: ["Java", "C", "Python", "JavaScript"],
+        correctAnswer: "JavaScript"
+      },
+      {
+        id: 2,
+        question: "What does CSS stand for?",
+        options: ["Cascading Style Sheets", "Colorful Style System", "Computer Styled Section", "Creative Style Sheet"],
+        correctAnswer: "Cascading Style Sheets"
+      },
+      {
+        id: 3,
+        question: "Which HTML tag is used to define JavaScript?",
+        options: ["<script>", "<js>", "<javascript>", "<code>"],
+        correctAnswer: "<script>"
+      }
+    ];
+
+    let currentQuestion = 0;   // Number → tracks which question user is on
+    let score = 0;             // Number → score counter
+    let userAnswers = [];      // Array → stores user selected answers
+
+    // ✅ Load first question
+    loadQuestion();
+
+    function loadQuestion() {
+      let q = quizQuestions[currentQuestion];
+      document.getElementById("question").innerHTML = q.id + ". " + q.question;
+
+      // Show options
+      let optionsHtml = "";
+      for (let i = 0; i < q.options.length; i++) {
+        optionsHtml += `
+          <label>
+            <input type="radio" name="option" value="${q.options[i]}"> ${q.options[i]}
+          </label><br>`;
+      }
+      document.getElementById("options").innerHTML = optionsHtml;
+      document.getElementById("feedback").innerHTML = "";
+    }
+
+    function nextQuestion() {
+      // Get selected answer
+      let selectedOption = document.querySelector('input[name="option"]:checked');
+
+      if (!selectedOption) {
+        document.getElementById("feedback").innerHTML = "⚠ Please select an answer!";
+        return;
+      }
+
+      let answer = selectedOption.value; // String
+      userAnswers.push(answer);
+
+      // Boolean check
+      let isCorrect = answer === quizQuestions[currentQuestion].correctAnswer;
+
+      if (isCorrect) {
+        score++; // Mathematical operator
+        document.getElementById("feedback").innerHTML = "✅ Correct!";
+      } else {
+        document.getElementById("feedback").innerHTML = "❌ Wrong! Correct answer: " + quizQuestions[currentQuestion].correctAnswer;
+      }
+
+      currentQuestion++; // Move to next question
+
+      // Show next question or final result
+      if (currentQuestion < quizQuestions.length) {
+        setTimeout(loadQuestion, 1000); // Wait 1s then load next
+      } else {
+        setTimeout(showResult, 1000);
+      }
+    }
+
+    // ✅ Final Result
+    function showResult() {
+      document.querySelector(".quiz-box").style.display = "none"; // Hide quiz
+      document.getElementById("result").innerHTML =
+        "🎯 Quiz Finished! <br> Your Score: " + score + " / " + quizQuestions.length;
+    }
+
+    // Example of var (legacy usage)
+    function legacyScope() {
+      var oldVar = "I am var scoped!";
+      console.log(oldVar);
+    }
+    legacyScope();
+
+  </script>
+</body>
+</html>
